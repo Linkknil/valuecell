@@ -4,7 +4,11 @@ import { defineConfig } from "vite";
 import createSvgSpritePlugin from "vite-plugin-svg-sprite";
 import tsconfigPaths from "vite-tsconfig-paths";
 
-const host = process.env.TAURI_DEV_HOST;
+// Host configuration priority:
+// 1. TAURI_DEV_HOST (for Tauri development)
+// 2. VITE_HOST (explicit host override)
+// 3. Default to "0.0.0.0" to allow external access (for server deployment)
+const host = process.env.TAURI_DEV_HOST || process.env.VITE_HOST || "0.0.0.0";
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
@@ -75,11 +79,11 @@ export default defineConfig(async () => ({
   server: {
     port: 1420,
     strictPort: true,
-    host: host || false,
-    hmr: host
+    host: host,
+    hmr: process.env.TAURI_DEV_HOST
       ? {
           protocol: "ws",
-          host,
+          host: process.env.TAURI_DEV_HOST,
           port: 1421,
         }
       : undefined,
