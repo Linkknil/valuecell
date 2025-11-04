@@ -15,6 +15,7 @@ import AgentAvatar from "./agent-avatar";
 import AppConversationSheet from "./app-conversation-sheet";
 import ScrollContainer from "./scroll/scroll-container";
 import SvgIcon from "./svg-icon";
+import { useI18n } from "@/hooks/use-i18n";
 
 interface SidebarItemProps extends HTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
@@ -133,19 +134,21 @@ const AppSidebar: FC = () => {
     }
   }, [pathArray]);
 
+  const { t } = useI18n();
+
   const navItems = useMemo(() => {
     return {
       home: [
         {
           id: "home",
           icon: Logo,
-          label: "Home",
+          label: t("navigation.home"),
           to: "/home",
         },
         {
           id: "market",
           icon: ChartBarVertical,
-          label: "Market",
+          label: t("navigation.market"),
           to: "/market",
         },
       ],
@@ -153,12 +156,12 @@ const AppSidebar: FC = () => {
         {
           id: "setting",
           icon: Setting,
-          label: "Setting",
+          label: t("navigation.settings"),
           to: "/setting",
         },
       ],
     };
-  }, []);
+  }, [t]);
 
   const { data: agentList } = useGetAgentList({ enabled_only: "true" });
   const agentItems = useMemo(() => {

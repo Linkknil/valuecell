@@ -11,10 +11,12 @@ import {
   SparklineStockList,
 } from "./components";
 import { useSparklineStocks } from "./hooks/use-sparkline-stocks";
+import { useI18n } from "@/hooks/use-i18n";
 
 function Home() {
   const navigate = useNavigate();
   const [inputValue, setInputValue] = useState<string>("");
+  const { t } = useI18n();
 
   const { data: allPollTaskList } = useAllPollTaskList();
   const { sparklineStocks } = useSparklineStocks(HOME_STOCK_SHOW);
@@ -49,10 +51,10 @@ function Home() {
       ) : (
         <section className="flex w-full flex-1 flex-col items-center justify-center gap-8 overflow-hidden rounded-lg bg-white py-8">
           <div className="space-y-4 text-center text-gray-950">
-            <h1 className="font-medium text-3xl">👋 Hello Investor!</h1>
-            <p>
-              You can analyze and track the stock information you want to know
-            </p>
+            <h1 className="font-medium text-3xl">
+              {t("home.hello_investor")}
+            </h1>
+            <p>{t("home.analyze_stock_info")}</p>
           </div>
 
           <ChatInputArea

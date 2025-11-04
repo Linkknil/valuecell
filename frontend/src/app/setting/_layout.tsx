@@ -8,18 +8,19 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/hooks/use-i18n";
 
 const settingNavItems = [
   {
     id: "general",
     icon: Settings,
-    label: "General",
+    labelKey: "settings.general",
     path: "/setting",
   },
   {
     id: "memory",
     icon: Brain,
-    label: "Memory",
+    labelKey: "settings.memory",
     path: "/setting/memory",
   },
   // {
@@ -38,13 +39,16 @@ const settingNavItems = [
 
 export default function SettingLayout() {
   const location = useLocation();
+  const { t } = useI18n();
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-100">
       {/* Left navigation */}
       <aside className="flex w-80 flex-col gap-4 rounded-tl-xl rounded-bl-xl bg-white px-6 py-8">
         <div className="flex flex-col gap-4">
-          <h2 className="font-bold text-gray-950 text-xl">Settings</h2>
+          <h2 className="font-bold text-gray-950 text-xl">
+            {t("navigation.settings")}
+          </h2>
 
           <ItemGroup className="gap-1">
             {settingNavItems.map((navItem) => {
@@ -67,7 +71,7 @@ export default function SettingLayout() {
                       <Icon className="size-5" />
                     </ItemMedia>
                     <ItemContent>
-                      <ItemTitle>{navItem.label}</ItemTitle>
+                      <ItemTitle>{t(navItem.labelKey)}</ItemTitle>
                     </ItemContent>
                   </NavLink>
                 </Item>

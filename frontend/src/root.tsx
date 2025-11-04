@@ -6,10 +6,16 @@ import { Toaster } from "./components/ui/sonner";
 import "overlayscrollbars/overlayscrollbars.css";
 import "./global.css";
 import { SidebarProvider } from "./components/ui/sidebar";
+import "@/lib/i18n"; // Initialize i18n
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // Get current language from localStorage or default
+  const lang = typeof window !== "undefined" 
+    ? localStorage.getItem("i18n_language") || "en-US"
+    : "en-US";
+    
   return (
-    <html lang="en">
+    <html lang={lang.split("-")[0]}>
       <head>
         <meta charSet="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/logo.svg" />

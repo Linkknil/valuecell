@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { API_QUERY_KEYS, USER_LANGUAGE } from "@/constants/api";
+import { API_QUERY_KEYS } from "@/constants/api";
 import { type ApiResponse, apiClient } from "@/lib/api-client";
 import type {
   Stock,
@@ -9,6 +9,7 @@ import type {
   StockPrice,
   Watchlist,
 } from "@/types/stock";
+import { useI18n } from "@/hooks/use-i18n";
 
 export const useGetWatchlist = () =>
   useQuery({
@@ -17,17 +18,20 @@ export const useGetWatchlist = () =>
     select: (data) => data.data,
   });
 
-export const useGetStocksList = (params: { query: string }) =>
-  useQuery({
+export const useGetStocksList = (params: { query: string }) => {
+  const { currentLanguage } = useI18n();
+  
+  return useQuery({
     queryKey: API_QUERY_KEYS.STOCK.stockSearch(Object.values(params)),
     queryFn: ({ signal }) =>
       apiClient.get<ApiResponse<{ results: Stock[] }>>(
-        `watchlist/asset/search?q=${params.query}&language=${USER_LANGUAGE}`,
+        `watchlist/asset/search?q=${params.query}&language=${currentLanguage}`,
         { signal },
       ),
     select: (data) => data.data.results,
     enabled: !!params.query,
   });
+};
 
 export const useAddStockToWatchlist = () => {
   const queryClient = useQueryClient();
