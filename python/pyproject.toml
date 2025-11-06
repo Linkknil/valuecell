@@ -19,7 +19,8 @@ dependencies = [
     "yfinance>=0.2.65",
     "requests>=2.32.5",
     "akshare>=1.17.44",
-    "agno[openai, google, lancedb]>=2.0,<3.0",
+    "agno[openai, google, lancedb]>=2.0,<3.0; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "agno[openai, google]>=2.0,<3.0; sys_platform == 'darwin' and platform_machine == 'x86_64'",
     "edgartools>=4.12.2",
     "sqlalchemy>=2.0.43",
     "aiosqlite>=0.19.0",
@@ -116,3 +117,8 @@ skip_glob = [
     "docs/**",
     "**/docs/**",
 ]
+
+[tool.uv]
+# Note: lancedb is excluded on macOS x86_64 due to pylance dependency
+# which doesn't have wheels for this platform. The agno dependency above
+# is split to handle this platform limitation.
